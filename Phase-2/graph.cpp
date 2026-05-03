@@ -117,22 +117,11 @@ json process_query(json query, Graph &g){
       }
 
     else if(qtype=="approx_shortest_path"){
-      //return output;
-      if (!g.landmarks_built) {
-        // Use 16 landmarks for good balance of memory/speed
-        g.precompute_landmarks(8); 
-        g.landmarks_built = true;
-    }
       int id=query.value("id",-1);
-      if(id<0){
-        //handle error;
-      }
       if (!query.contains("queries") || !query["queries"].is_array()){
       return json{{"error","invalid_queries_array"}}; //error handling
       }
       long long time_budget=query.value("time_budget_ms",0LL);
-      //handle invalid time budget
-      // some func call here to do this query bizness
       double acceptable_error_pct = query.value("acceptable_error_pct", 5.0);
       double w = 1.0 + acceptable_error_pct / 100.0; // mapping
 
@@ -148,9 +137,7 @@ json process_query(json query, Graph &g){
               });
               continue;
           }
-
-          // if the JSON provides per-query forbidden nodes/types you can extract them here.
-          std::vector<int> forbidden_nodes; // or parse from qq
+          std::vector<int> forbidden_nodes; 
           std::vector<std::string> forbidden_road_types;
 
           double approx_d = g.approx_shortest_distance_alt(src, tgt, w, -1);

@@ -18,7 +18,9 @@ PHASE2_EXE := phase2
 PHASE3_EXE := phase3
 
 # Common Source (e.g., driver)
-DRIVER := SampleDriver.cpp
+DRIVER1 := Driver1.cpp
+DRIVER2 := Driver2.cpp
+DRIVER3 := Driver3.cpp
 
 # Collect source files from each phase
 PHASE1_SRCS := $(wildcard $(PHASE1_DIR)/*.cpp)
@@ -39,25 +41,25 @@ all: $(PHASE1_EXE) $(PHASE2_EXE) $(PHASE3_EXE)
 # ----------------------------------------------------------
 # Phase 1 Build
 # ----------------------------------------------------------
-$(PHASE1_EXE): $(PHASE1_OBJS) $(DRIVER)
+$(PHASE1_EXE): $(PHASE1_OBJS) $(DRIVER1)
 	@echo "🔧 Building Phase 1 executable..."
-	$(CXX) $(CXXFLAGS) -o $@ $(DRIVER) $(PHASE1_OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $(DRIVER1) $(PHASE1_OBJS)
 	@echo "✅ Built ./$(PHASE1_EXE)"
 
 # ----------------------------------------------------------
 # Phase 2 Build
 # ----------------------------------------------------------
-$(PHASE2_EXE): $(PHASE2_OBJS) $(DRIVER)
+$(PHASE2_EXE): $(PHASE2_OBJS) $(DRIVER2)
 	@echo "🔧 Building Phase 2 executable..."
-	$(CXX) $(CXXFLAGS) -o $@ $(DRIVER) $(PHASE2_OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $(DRIVER2) $(PHASE2_OBJS)
 	@echo "✅ Built ./$(PHASE2_EXE)"
 
 # ----------------------------------------------------------
 # Phase 3 Build
 # ----------------------------------------------------------
-$(PHASE3_EXE): $(PHASE3_OBJS) $(DRIVER)
+$(PHASE3_EXE): $(PHASE3_OBJS) $(DRIVER3)
 	@echo "🔧 Building Phase 3 executable..."
-	$(CXX) $(CXXFLAGS) -o $@ $(DRIVER) $(PHASE3_OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $(DRIVER3) $(PHASE3_OBJS)
 	@echo "✅ Built ./$(PHASE3_EXE)"
 
 # ----------------------------------------------------------
